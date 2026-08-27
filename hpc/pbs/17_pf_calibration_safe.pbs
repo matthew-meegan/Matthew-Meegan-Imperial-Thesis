@@ -1,0 +1,45 @@
+#!/bin/bash
+#PBS -N gsv_pfcal
+#PBS -l select=1:ncpus=1:mem=12gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+cd "$PBS_O_WORKDIR"
+mkdir -p logs
+
+exec > "logs/pf_calibration_${PBS_JOBID}.log" 2>&1
+
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate abc-thesis
+
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export PYTHONPATH="$PBS_O_WORKDIR${PYTHONPATH:+:$PYTHONPATH}"
+
+echo "=========================================="
+echo "GSV particle-filter calibration"
+echo "Job:         $PBS_JOBID"
+echo "Host:        $(hostname)"
+echo "Started UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+echo "=========================================="
+
+OUT="results/pmmh/pf_calibration.json"
+
+if [[ -s "$OUT" ]]; then
+    echo "PF CALIBRATION ALREADY EXISTS -- SKIPPING"
+    cat "$OUT"
+    exit 0
+fi
+
+python experiments/run_pf_calibration.py
+
+echo
+echo "RESULT:"
+cat "$OUT"
+
+echo
+echo "Finished UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

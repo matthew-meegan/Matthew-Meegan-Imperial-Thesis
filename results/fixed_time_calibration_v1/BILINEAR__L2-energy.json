@@ -1,0 +1,13 @@
+{
+  "model": "BILINEAR",
+  "method": "L2-energy",
+  "T": 2000,
+  "repetitions": 20,
+  "prepare_seconds": 0.01166270300745964,
+  "mean_simulation_seconds": 0.0053595442092046145,
+  "mean_distance_seconds": 0.010767263639718295,
+  "median_distance_seconds": 0.010786109836772084,
+  "mean_total_seconds_per_proposal": 0.016126807848922908,
+  "median_total_seconds_per_proposal": 0.016135265585035086,
+  "proposals_per_minute_mean": 3720.51310848894
+}

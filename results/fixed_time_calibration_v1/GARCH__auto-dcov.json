@@ -1,0 +1,13 @@
+{
+  "model": "GARCH",
+  "method": "auto-dcov",
+  "T": 2000,
+  "repetitions": 20,
+  "prepare_seconds": 0.1264205920160748,
+  "mean_simulation_seconds": 0.0035539143544156106,
+  "mean_distance_seconds": 0.11899901664000936,
+  "median_distance_seconds": 0.11896403550053947,
+  "mean_total_seconds_per_proposal": 0.12255293099442496,
+  "median_total_seconds_per_proposal": 0.12251391052268445,
+  "proposals_per_minute_mean": 489.58437397739146
+}

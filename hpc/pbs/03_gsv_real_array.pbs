@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N gsv_real
+#PBS -J 0-20%21
+#PBS -l select=1:ncpus=16:mem=24gb
+#PBS -l walltime=36:00:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+mkdir -p logs
+exec > "logs/gsv_real_${PBS_JOBID}_${PBS_ARRAY_INDEX}.log" 2>&1
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate abc-thesis
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export PYTHONPATH="$PBS_O_WORKDIR${PYTHONPATH:+:$PYTHONPATH}"
+python experiments/run_gsv_real.py --index "$PBS_ARRAY_INDEX" --n-jobs 16

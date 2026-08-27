@@ -1,0 +1,13 @@
+{
+  "model": "GARCH",
+  "method": "L2-energy",
+  "T": 2000,
+  "repetitions": 20,
+  "prepare_seconds": 0.011526521993800998,
+  "mean_simulation_seconds": 0.003645825246348977,
+  "mean_distance_seconds": 0.011099225355428644,
+  "median_distance_seconds": 0.011162760987645015,
+  "mean_total_seconds_per_proposal": 0.01474505060177762,
+  "median_total_seconds_per_proposal": 0.014853035507258028,
+  "proposals_per_minute_mean": 4069.162027342692
+}

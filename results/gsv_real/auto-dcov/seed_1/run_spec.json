@@ -1,0 +1,76 @@
+{
+  "T": 2252,
+  "distance_config": {
+    "calibration_simulations": 256,
+    "ecf_grid_max": 3.5,
+    "ecf_n_grid": 15,
+    "ecf_weight_scale": 1.0,
+    "include_log_scale_channel": true,
+    "lags": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "methods": [
+      "L0",
+      "L1-sq",
+      "L1-abs",
+      "L2",
+      "L2-energy",
+      "auto-dcov",
+      "wass-sliced"
+    ],
+    "periodogram_smooth_window": 7,
+    "wasserstein_embedding_dim": 3,
+    "wasserstein_projections": 64
+  },
+  "metadata": {
+    "data_file": "/rds/general/user/mm2425/home/abc_gsv_hpc/data/sp500_returns.npz",
+    "experiment": "gsv-real-sp500",
+    "seed_index": 1,
+    "train_first_date": "2016-07-18",
+    "train_last_date": "2025-07-01"
+  },
+  "method": "auto-dcov",
+  "model_config": {
+    "burn_in": 1500,
+    "parameterisation": "intercept",
+    "truth": {
+      "phi": 0.9,
+      "pi": 0.1850340372,
+      "sigma_eta": 0.363
+    }
+  },
+  "observed_sha256": "951896d5b4122826bd0aff5cc6ef1fe65b00eaa6b99e20799ce6659eb1b9d339",
+  "prior": {
+    "phi": {
+      "high": 0.999,
+      "low": 0.5,
+      "type": "uniform"
+    },
+    "pi": {
+      "mean": 0.0,
+      "sd": 1.0,
+      "type": "normal"
+    },
+    "sigma_eta": {
+      "high": 1.5,
+      "low": 0.02,
+      "type": "uniform"
+    }
+  },
+  "schema_version": 1,
+  "seed": 3265043657,
+  "smc_config": {
+    "batch_size": 64,
+    "calibration_simulations": 256,
+    "epsilon_quantile": 0.5,
+    "initial_quantile": 0.5,
+    "max_populations": 10,
+    "minimum_acceptance_rate": 0.002,
+    "particles": 2000
+  },
+  "truth": null
+}

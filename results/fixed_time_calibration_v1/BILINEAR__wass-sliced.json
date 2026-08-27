@@ -1,0 +1,13 @@
+{
+  "model": "BILINEAR",
+  "method": "wass-sliced",
+  "T": 2000,
+  "repetitions": 20,
+  "prepare_seconds": 0.0026146438904106617,
+  "mean_simulation_seconds": 0.005240950919687748,
+  "mean_distance_seconds": 0.0018568722531199454,
+  "median_distance_seconds": 0.0018184781074523926,
+  "mean_total_seconds_per_proposal": 0.007097823172807693,
+  "median_total_seconds_per_proposal": 0.007057109847664833,
+  "proposals_per_minute_mean": 8453.29596683454
+}

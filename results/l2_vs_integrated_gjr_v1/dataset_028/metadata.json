@@ -1,0 +1,44 @@
+{
+  "experiment": "focused-full-L2-vs-integrated-ECF-GJR-v1",
+  "model": "GJR",
+  "parameter": "gamma",
+  "truth": 0.12,
+  "prior": {
+    "lo": 0.0,
+    "hi": 0.25
+  },
+  "dataset": 28,
+  "T": 2000,
+  "n_abc": 10000,
+  "accept_frac": 0.02,
+  "n_accepted": 200,
+  "base_seed": 20260616,
+  "oracle": 0.14248664900505548,
+  "elapsed_seconds": 274.71663626935333,
+  "L2": {
+    "mean": 0.10809294739455248,
+    "bias": -0.011907052605447513,
+    "sq_error": 0.0001417779017488944,
+    "ci_lo": 0.04566500844229044,
+    "ci_hi": 0.1715166006761179,
+    "ci_width": 0.12585159223382747,
+    "covers_truth": true,
+    "epsilon": 0.0032604453682147554
+  },
+  "Integrated_ECF_profile": {
+    "mean": 0.12224747423967086,
+    "bias": 0.002247474239670866,
+    "sq_error": 5.051140457984137e-06,
+    "ci_lo": 0.06825191348189492,
+    "ci_hi": 0.17367648780573766,
+    "ci_width": 0.10542457432384274,
+    "covers_truth": true,
+    "epsilon": 3.2660146287805848e-06
+  },
+  "accepted_set_intersection": 24,
+  "accepted_set_union": 376,
+  "accepted_set_jaccard": 0.06382978723404255,
+  "distance_spearman_rho": 0.6898214345022143,
+  "distance_spearman_p": 0.0,
+  "design_note": "Full Level 2 and the Integrated ECF profile score the identical 10000 simulated proposal series. The Integrated ECF profile collapses each lag's Gaussian-weighted ECF dependence surface to scalar energy before comparing observed and simulated data."
+}

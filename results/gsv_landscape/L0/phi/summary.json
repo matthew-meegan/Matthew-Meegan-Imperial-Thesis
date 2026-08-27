@@ -1,0 +1,13 @@
+{
+  "T": 2000,
+  "argmin": 0.9,
+  "argmin_error": 0.0,
+  "dep_scale": 0.5785414067993155,
+  "experiment": "gsv-one-at-a-time-landscape",
+  "marginal_scale": 1.7945592557041492,
+  "method": "L0",
+  "observed_seed": 3350645090,
+  "parameter": "phi",
+  "replicates_per_grid": 80,
+  "truth": 0.9
+}

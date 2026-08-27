@@ -1,0 +1,13 @@
+{
+  "model": "BILINEAR",
+  "method": "L1-sq",
+  "T": 2000,
+  "repetitions": 20,
+  "prepare_seconds": 2.3230910301208496e-05,
+  "mean_simulation_seconds": 0.005183787713758647,
+  "mean_distance_seconds": 0.010749965836293996,
+  "median_distance_seconds": 0.0006314534693956375,
+  "mean_total_seconds_per_proposal": 0.015933753550052644,
+  "median_total_seconds_per_proposal": 0.005805253982543945,
+  "proposals_per_minute_mean": 3765.591065000611
+}

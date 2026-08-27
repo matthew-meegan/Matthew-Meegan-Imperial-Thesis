@@ -1,0 +1,65 @@
+{
+  "T": 2000,
+  "dataset_index": 1,
+  "experiment": "gsv-omitted-leverage-v1",
+  "fitted_rho": 0.0,
+  "generating_rho": -0.6,
+  "generating_theta": [
+    0.1850340372,
+    0.9,
+    0.363
+  ],
+  "interpretation_note": "Generating theta is a reference value only. Because rho is omitted from the fitted model, posterior displacement is not conventional well-specified bias.",
+  "leverage_lags": [
+    1,
+    2,
+    5,
+    10
+  ],
+  "method": "L2-energy",
+  "observed_leverage": [
+    -0.10129097443597276,
+    -0.12283384363124943,
+    -0.12464514757267757,
+    -0.028542529102211
+  ],
+  "posterior_displacement_from_generating_theta": [
+    -0.07395802666229036,
+    -0.058729429461343075,
+    0.5803935096066519
+  ],
+  "posterior_mean": [
+    0.11107601053770964,
+    0.841270570538657,
+    0.9433935096066519
+  ],
+  "posterior_q05": [
+    -0.21093022492040017,
+    0.7351054861335486,
+    0.4340125055692388
+  ],
+  "posterior_q95": [
+    0.40003441716861166,
+    0.9549953555110228,
+    1.4273748554010262
+  ],
+  "ppc_draws": 100,
+  "ppc_leverage_percentile": [
+    0.12,
+    0.04,
+    0.0,
+    0.15
+  ],
+  "ppc_leverage_q05": [
+    -0.1499465772549198,
+    -0.10052302205307372,
+    -0.059204950821435016,
+    -0.05379482575131221
+  ],
+  "ppc_leverage_q95": [
+    0.1126168346667942,
+    0.08262565876278542,
+    0.08430025905138024,
+    0.05014120559529917
+  ]
+}

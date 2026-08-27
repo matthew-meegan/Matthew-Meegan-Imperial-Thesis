@@ -1,0 +1,16 @@
+#!/bin/bash
+#PBS -N gsv_pmmh_an
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+mkdir -p logs
+exec > "logs/gsv_pmmh_analysis_${PBS_JOBID}.log" 2>&1
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate abc-thesis
+export MPLBACKEND=Agg OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export PYTHONPATH="$PBS_O_WORKDIR${PYTHONPATH:+:$PYTHONPATH}"
+python analysis/analyse_pmmh.py
+python analysis/analyse_gsv_real.py
+bash scripts/package_results.sh

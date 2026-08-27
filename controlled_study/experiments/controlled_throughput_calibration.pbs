@@ -1,0 +1,42 @@
+#!/bin/bash
+#PBS -N abc_timing
+#PBS -J 0-13%14
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+cd "$PBS_O_WORKDIR"
+
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate abc-thesis
+
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export BLIS_NUM_THREADS=1
+
+OUT="$HOME/abc_gsv_hpc/results/fixed_time_calibration_v1"
+LOGDIR="$HOME/abc_gsv_hpc/logs"
+mkdir -p "$OUT" "$LOGDIR"
+
+LOG="$LOGDIR/timing_${PBS_JOBID}_${PBS_ARRAY_INDEX}.log"
+exec > "$LOG" 2>&1
+
+echo "Host: $(hostname)"
+echo "Job: $PBS_JOBID"
+echo "Index: $PBS_ARRAY_INDEX"
+echo "Started: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+# Keep hardware information with the timing result.
+lscpu
+
+python controlled_throughput_calibration.py \
+    --index "$PBS_ARRAY_INDEX" \
+    --T 2000 \
+    --repetitions 20 \
+    --output-root "$OUT"
+
+echo "Finished: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

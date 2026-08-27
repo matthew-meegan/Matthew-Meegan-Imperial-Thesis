@@ -1,0 +1,41 @@
+{
+  "calibration_theta": [
+    -0.18462131503958182,
+    0.8851189463320667,
+    0.9050494074547731
+  ],
+  "calibration_theta_source": "/rds/general/user/mm2425/home/abc_gsv_hpc/results/gsv_real/L2/seed_0/smc_result.npz",
+  "note": "Selection is a pragmatic PMMH noise diagnostic near the canonical L2 ABC posterior mean, not a formal guarantee at every posterior value.",
+  "results": [
+    {
+      "filter_particles": 250,
+      "mean_loglik": -2970.680506856421,
+      "replicates": 30,
+      "sd_loglik": 2.055770168612218,
+      "variance_loglik": 4.226190986155906
+    },
+    {
+      "filter_particles": 500,
+      "mean_loglik": -2970.301082573531,
+      "replicates": 30,
+      "sd_loglik": 1.7289049998000228,
+      "variance_loglik": 2.989112498333517
+    },
+    {
+      "filter_particles": 1000,
+      "mean_loglik": -2969.9020348267363,
+      "replicates": 30,
+      "sd_loglik": 0.8490471760528051,
+      "variance_loglik": 0.7208811071632429
+    },
+    {
+      "filter_particles": 2000,
+      "mean_loglik": -2969.2154659721023,
+      "replicates": 30,
+      "sd_loglik": 0.7769284074702233,
+      "variance_loglik": 0.6036177503342173
+    }
+  ],
+  "selected_filter_particles": 1000,
+  "target_loglik_variance": 2.0
+}

@@ -1,0 +1,73 @@
+{
+  "chain": 2,
+  "data_sha256": "951896d5b4122826bd0aff5cc6ef1fe65b00eaa6b99e20799ce6659eb1b9d339",
+  "pmmh": {
+    "adapt_start": 1000,
+    "base_seed": 20260801,
+    "burn_in": 4000,
+    "calibration_theta": [
+      0.2,
+      0.9,
+      0.363
+    ],
+    "chains": 4,
+    "filter_calibration_replicates": 30,
+    "filter_particle_candidates": [
+      250,
+      500,
+      1000,
+      2000
+    ],
+    "filter_particles": 500,
+    "initial_proposal_sd_z": [
+      0.15,
+      0.3,
+      0.25
+    ],
+    "initial_thetas": [
+      [
+        0.1,
+        0.85,
+        0.5
+      ],
+      [
+        0.2,
+        0.9,
+        0.36
+      ],
+      [
+        0.05,
+        0.95,
+        0.25
+      ],
+      [
+        0.3,
+        0.8,
+        0.65
+      ]
+    ],
+    "iterations": 12000,
+    "target_loglik_variance": 2.0,
+    "thin": 2
+  },
+  "prior": {
+    "phi": {
+      "high": 0.999,
+      "low": 0.5,
+      "type": "uniform"
+    },
+    "pi": {
+      "mean": 0.0,
+      "sd": 1.0,
+      "type": "normal"
+    },
+    "sigma_eta": {
+      "high": 1.5,
+      "low": 0.02,
+      "type": "uniform"
+    }
+  },
+  "schema_version": 1,
+  "seed": 974445232,
+  "selected_filter_particles": 1000
+}

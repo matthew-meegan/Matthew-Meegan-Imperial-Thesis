@@ -1,0 +1,19 @@
+{
+  "end_date_requested": "2026-06-30",
+  "first_price_date": "2016-07-15",
+  "last_price_date": "2026-06-30",
+  "n_prices": 2503,
+  "n_returns": 2502,
+  "n_test": 250,
+  "n_train": 2252,
+  "return_multiplier": 100.0,
+  "series_id": "SP500",
+  "source": "FRED",
+  "source_csv": "/rds/general/user/mm2425/home/abc_gsv_hpc/data/SP500_FRED.csv",
+  "source_csv_sha256": "dc5a6b995c25f3a1bc7e804073d565b487605bbc77e67201376b981329b87b99",
+  "start_date_requested": "2016-07-15",
+  "test_array_sha256": "5c2a0fd355724312722a73b1346f9a37958a8f83faf113e2a421821f2713695e",
+  "train_array_sha256": "951896d5b4122826bd0aff5cc6ef1fe65b00eaa6b99e20799ce6659eb1b9d339",
+  "train_mean_percentage_points": 0.04677241651074801,
+  "transformation": "multiplier * diff(log(price)); training mean removed from train and test"
+}

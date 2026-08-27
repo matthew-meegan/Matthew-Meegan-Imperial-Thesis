@@ -1,0 +1,2 @@
+abc-gsv-hpc 1.1.0
+Guarded full-scale simulation and real-data sentinel submission added.

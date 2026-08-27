@@ -1,0 +1,54 @@
+#!/bin/bash
+#PBS -N gsv_pred
+#PBS -J 0-6%7
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+cd "$PBS_O_WORKDIR"
+mkdir -p logs
+
+exec > "logs/gsv_predictive_${PBS_JOBID}_${PBS_ARRAY_INDEX}.log" 2>&1
+
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate abc-thesis
+
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export PYTHONPATH="$PBS_O_WORKDIR${PYTHONPATH:+:$PYTHONPATH}"
+
+methods=(
+    "L0"
+    "L1-sq"
+    "L1-abs"
+    "L2"
+    "L2-energy"
+    "auto-dcov"
+    "wass-sliced"
+)
+
+method="${methods[$PBS_ARRAY_INDEX]}"
+out="results/gsv_predictive/${method}"
+
+echo "=========================================="
+echo "GSV posterior predictive evaluation"
+echo "Method:      $method"
+echo "Job:         $PBS_JOBID"
+echo "Host:        $(hostname)"
+echo "Started UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+echo "=========================================="
+
+if [[ -s "$out/predictive_arrays.npz" && \
+      -s "$out/predictive_summary.json" ]]; then
+    echo "COMPLETE RESULT ALREADY EXISTS -- SKIPPING"
+    exit 0
+fi
+
+python experiments/run_gsv_predictive.py \
+    --index "$PBS_ARRAY_INDEX"
+
+echo "Finished UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

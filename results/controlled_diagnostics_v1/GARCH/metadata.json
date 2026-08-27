@@ -1,0 +1,27 @@
+{
+  "experiment": "controlled-epsilon-and-overlap-v1",
+  "model": "GARCH",
+  "T": 2000,
+  "D_obs": 50,
+  "n_abc": 10000,
+  "base_seed": 20260616,
+  "q_values": [
+    0.01,
+    0.02,
+    0.05,
+    0.1
+  ],
+  "overlap_q": 0.02,
+  "methods": [
+    "L0",
+    "L1-sq",
+    "L1-abs",
+    "L2",
+    "L2-energy",
+    "auto-dcov",
+    "wass-sliced"
+  ],
+  "truth": 0.08,
+  "common_proposals": true,
+  "design_note": "Same seed convention and controlled design as abc_posterior_crossover_v3; raw proposals and all discrepancy distances retained."
+}

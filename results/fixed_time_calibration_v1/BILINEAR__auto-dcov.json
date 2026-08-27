@@ -1,0 +1,13 @@
+{
+  "model": "BILINEAR",
+  "method": "auto-dcov",
+  "T": 2000,
+  "repetitions": 20,
+  "prepare_seconds": 0.1639256989583373,
+  "mean_simulation_seconds": 0.005294327018782496,
+  "mean_distance_seconds": 0.16546240574680268,
+  "median_distance_seconds": 0.1611285146791488,
+  "mean_total_seconds_per_proposal": 0.17075673276558517,
+  "median_total_seconds_per_proposal": 0.1664454541169107,
+  "proposals_per_minute_mean": 351.3770674118484
+}

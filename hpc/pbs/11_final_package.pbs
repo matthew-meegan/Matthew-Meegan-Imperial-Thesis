@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N gsv_finalpkg
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+mkdir -p logs
+exec > "logs/gsv_final_package_${PBS_JOBID}.log" 2>&1
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate abc-thesis
+export PYTHONPATH="$PBS_O_WORKDIR${PYTHONPATH:+:$PYTHONPATH}"
+bash scripts/package_results.sh

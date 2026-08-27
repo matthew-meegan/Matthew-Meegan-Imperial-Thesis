@@ -1,0 +1,53 @@
+#!/bin/bash
+#PBS -N ecf_surfaces
+#PBS -J 0-3%4
+#PBS -l select=1:ncpus=1:mem=4gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+cd "$PBS_O_WORKDIR"
+
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate abc-thesis
+
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+
+models=("AR1" "BILINEAR" "GARCH" "GJR")
+model="${models[$PBS_ARRAY_INDEX]}"
+
+OUT="$HOME/abc_gsv_hpc/results/ecf_surface_diagnostics_v1"
+LOGDIR="$HOME/abc_gsv_hpc/logs"
+
+mkdir -p "$OUT" "$LOGDIR"
+
+LOG="$LOGDIR/ecf_surface_${model}_${PBS_JOBID}_${PBS_ARRAY_INDEX}.log"
+exec > "$LOG" 2>&1
+
+echo "========================================="
+echo "ECF surface diagnostic"
+echo "Model:       $model"
+echo "Host:        $(hostname)"
+echo "Job:         $PBS_JOBID"
+echo "Started UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+echo "========================================="
+
+# Never overwrite a completed result.
+if [[ -s "$OUT/$model/ecf_surfaces.npz" && \
+      -s "$OUT/$model/metadata.json" ]]; then
+    echo "COMPLETE RESULT ALREADY EXISTS -- SKIPPING"
+    exit 0
+fi
+
+python ecf_surface_diagnostics_v1.py \
+    --index "$PBS_ARRAY_INDEX" \
+    --T 2000 \
+    --reps 100 \
+    --base-seed 20260811 \
+    --output-root "$OUT"
+
+echo "Finished UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

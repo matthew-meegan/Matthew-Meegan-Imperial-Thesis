@@ -1,0 +1,46 @@
+#!/bin/bash
+#PBS -N fixed_time
+#PBS -J 0-699%70
+#PBS -l select=1:ncpus=1:mem=4gb
+#PBS -l walltime=00:40:00
+#PBS -j oe
+
+set -euo pipefail
+
+cd "$PBS_O_WORKDIR"
+
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate abc-thesis
+
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export BLIS_NUM_THREADS=1
+
+OUT="$HOME/abc_gsv_hpc/results/fixed_time_v1"
+LOGDIR="$HOME/abc_gsv_hpc/logs/fixed_time_v1"
+
+mkdir -p "$OUT" "$LOGDIR"
+
+LOG="$LOGDIR/fixed_time_${PBS_JOBID}_${PBS_ARRAY_INDEX}.log"
+exec > "$LOG" 2>&1
+
+echo "========================================="
+echo "Equal wall-clock ABC"
+echo "Job:         $PBS_JOBID"
+echo "Array index: $PBS_ARRAY_INDEX"
+echo "Host:        $(hostname)"
+echo "Started UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+echo "========================================="
+
+python controlled_fixed_time_v1.py \
+    --index "$PBS_ARRAY_INDEX" \
+    --T 2000 \
+    --D 50 \
+    --seed 20260616 \
+    --budget-seconds 1200 \
+    --n-accept 200 \
+    --output-root "$OUT"
+
+echo "Finished UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

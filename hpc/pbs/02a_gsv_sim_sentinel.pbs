@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N gsv_sim_gate
+#PBS -l select=1:ncpus=16:mem=24gb
+#PBS -l walltime=36:00:00
+#PBS -j oe
+set -euo pipefail
+: "${TASK_INDEX:?TASK_INDEX must be supplied with qsub -v TASK_INDEX=<index>}"
+cd "$PBS_O_WORKDIR"
+mkdir -p logs
+exec > "logs/gsv_sim_sentinel_${TASK_INDEX}_${PBS_JOBID}.log" 2>&1
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate abc-thesis
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export PYTHONPATH="$PBS_O_WORKDIR${PYTHONPATH:+:$PYTHONPATH}"
+echo "Full-scale simulation sentinel: array-equivalent index=${TASK_INDEX}"
+python experiments/run_gsv_simulation.py --index "$TASK_INDEX" --n-jobs 16
+echo "SIMULATION_SENTINEL_PASSED index=${TASK_INDEX}"

@@ -1,0 +1,141 @@
+{
+  "canonical_real_seed_index": 0,
+  "filter_particles": 300,
+  "mean_log_score": -1.1789375166516576,
+  "method": "L2",
+  "n_test": 250,
+  "n_train": 2252,
+  "posterior_theta_draws_for_score": 120,
+  "ppc": {
+    "acf_abs_1": {
+      "inside_90pct": true,
+      "observed": 0.3910772152372046,
+      "predictive_median": 0.3868425687926643,
+      "predictive_q05": 0.2304917972997176,
+      "predictive_q95": 0.5707814492284913,
+      "two_sided_ppp": 0.96
+    },
+    "acf_abs_10": {
+      "inside_90pct": false,
+      "observed": 0.30215647089820774,
+      "predictive_median": 0.09013730096228485,
+      "predictive_q05": 0.015148782944698437,
+      "predictive_q95": 0.24764003549627417,
+      "two_sided_ppp": 0.044
+    },
+    "acf_abs_20": {
+      "inside_90pct": false,
+      "observed": 0.19905720555892406,
+      "predictive_median": 0.022816654035936683,
+      "predictive_q05": -0.027162505566578628,
+      "predictive_q95": 0.13923463584004053,
+      "two_sided_ppp": 0.044
+    },
+    "acf_abs_5": {
+      "inside_90pct": true,
+      "observed": 0.34957522673874236,
+      "predictive_median": 0.19095956005276538,
+      "predictive_q05": 0.08898887412746283,
+      "predictive_q95": 0.36375195283684747,
+      "two_sided_ppp": 0.124
+    },
+    "acf_sq_1": {
+      "inside_90pct": false,
+      "observed": 0.45231381220085476,
+      "predictive_median": 0.2120115229043015,
+      "predictive_q05": 0.06254938432126539,
+      "predictive_q95": 0.4386707426498591,
+      "two_sided_ppp": 0.084
+    },
+    "acf_sq_10": {
+      "inside_90pct": false,
+      "observed": 0.21733018861734993,
+      "predictive_median": 0.02256490293881995,
+      "predictive_q05": -0.005402584790155777,
+      "predictive_q95": 0.12844650003299116,
+      "two_sided_ppp": 0.036
+    },
+    "acf_sq_20": {
+      "inside_90pct": false,
+      "observed": 0.09257775534112396,
+      "predictive_median": -0.00018211173212869208,
+      "predictive_q05": -0.015744972169204712,
+      "predictive_q95": 0.07024118569527414,
+      "two_sided_ppp": 0.064
+    },
+    "acf_sq_5": {
+      "inside_90pct": false,
+      "observed": 0.2941975048633802,
+      "predictive_median": 0.0783595630369976,
+      "predictive_q05": 0.004560287961008262,
+      "predictive_q95": 0.22717352283353276,
+      "two_sided_ppp": 0.028
+    },
+    "excess_kurtosis": {
+      "inside_90pct": true,
+      "observed": 16.600208691040603,
+      "predictive_median": 30.776342669104967,
+      "predictive_q05": 4.160546061676576,
+      "predictive_q95": 415.5696536994067,
+      "two_sided_ppp": 0.744
+    },
+    "mean": {
+      "inside_90pct": true,
+      "observed": 4.732744687567275e-18,
+      "predictive_median": 0.0017951982078021505,
+      "predictive_q05": -0.047881219557808316,
+      "predictive_q95": 0.04623273279526802,
+      "two_sided_ppp": 0.936
+    },
+    "q01": {
+      "inside_90pct": true,
+      "observed": -3.473588436365088,
+      "predictive_median": -3.364734628565318,
+      "predictive_q05": -5.346825572142877,
+      "predictive_q95": -2.010138167380324,
+      "two_sided_ppp": 0.904
+    },
+    "q05": {
+      "inside_90pct": true,
+      "observed": -1.788601054405659,
+      "predictive_median": -1.3965334782596002,
+      "predictive_q05": -2.347647799076726,
+      "predictive_q95": -0.5441950476602843,
+      "two_sided_ppp": 0.468
+    },
+    "q95": {
+      "inside_90pct": true,
+      "observed": 1.5274262997059065,
+      "predictive_median": 1.4146659430136628,
+      "predictive_q05": 0.5423837821777707,
+      "predictive_q95": 2.3101674485732877,
+      "two_sided_ppp": 0.816
+    },
+    "q99": {
+      "inside_90pct": true,
+      "observed": 2.614671246046697,
+      "predictive_median": 3.42792879831957,
+      "predictive_q05": 2.157223790003409,
+      "predictive_q95": 5.380960630317212,
+      "two_sided_ppp": 0.412
+    },
+    "sd": {
+      "inside_90pct": true,
+      "observed": 1.1740921358883063,
+      "predictive_median": 1.2226942759735073,
+      "predictive_q05": 0.7555735274204038,
+      "predictive_q95": 2.2987467401627475,
+      "two_sided_ppp": 0.896
+    },
+    "skew": {
+      "inside_90pct": true,
+      "observed": -0.6825941322174567,
+      "predictive_median": 0.049902232549890915,
+      "predictive_q05": -5.717114952232276,
+      "predictive_q95": 6.810406002286879,
+      "two_sided_ppp": 0.504
+    }
+  },
+  "total_log_score": -294.73437916291414,
+  "variance_forecast_rmse_against_squared_return": 1.2371629521941836
+}

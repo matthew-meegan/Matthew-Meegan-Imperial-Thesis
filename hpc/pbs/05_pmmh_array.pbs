@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N gsv_pmmh
+#PBS -J 0-3%4
+#PBS -l select=1:ncpus=1:mem=12gb
+#PBS -l walltime=72:00:00
+#PBS -j oe
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+mkdir -p logs
+exec > "logs/pmmh_${PBS_JOBID}_${PBS_ARRAY_INDEX}.log" 2>&1
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate abc-thesis
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export PYTHONPATH="$PBS_O_WORKDIR${PYTHONPATH:+:$PYTHONPATH}"
+python experiments/run_pmmh_benchmark.py --chain "$PBS_ARRAY_INDEX"

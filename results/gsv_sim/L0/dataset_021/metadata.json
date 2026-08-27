@@ -1,0 +1,115 @@
+{
+  "T": 2000,
+  "dataset_index": 21,
+  "distance_config": {
+    "calibration_simulations": 256,
+    "ecf_grid_max": 3.5,
+    "ecf_n_grid": 15,
+    "ecf_weight_scale": 1.0,
+    "include_log_scale_channel": true,
+    "lags": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "methods": [
+      "L0",
+      "L1-sq",
+      "L1-abs",
+      "L2",
+      "L2-energy",
+      "auto-dcov",
+      "wass-sliced"
+    ],
+    "periodogram_smooth_window": 7,
+    "wasserstein_embedding_dim": 3,
+    "wasserstein_projections": 64
+  },
+  "experiment": "gsv-simulation-D50",
+  "method": "L0",
+  "observed_seed": 2427056651,
+  "parameter_names": [
+    "pi",
+    "phi",
+    "sigma_eta"
+  ],
+  "posterior_summary": {
+    "phi": {
+      "absolute_error": 0.23128661900329184,
+      "bias": -0.23128661900329184,
+      "ci_high": 0.8712956960681363,
+      "ci_low": 0.5123879339824351,
+      "ci_width": 0.3589077620857012,
+      "covers_truth": false,
+      "mean": 0.6687133809967082,
+      "median": 0.6527866670460727,
+      "squared_error": 0.05349350012997388,
+      "truth": 0.9
+    },
+    "pi": {
+      "absolute_error": 0.24212670944119358,
+      "bias": 0.24212670944119358,
+      "ci_high": 0.9491448713649233,
+      "ci_low": -0.12515688606467232,
+      "ci_width": 1.0743017574295957,
+      "covers_truth": true,
+      "mean": 0.4271607466411936,
+      "median": 0.42338692714994075,
+      "squared_error": 0.05862534342482018,
+      "truth": 0.1850340372
+    },
+    "sigma_eta": {
+      "absolute_error": 0.42974813437266723,
+      "bias": 0.42974813437266723,
+      "ci_high": 1.4498199580850946,
+      "ci_low": 0.0832033021402062,
+      "ci_width": 1.3666166559448885,
+      "covers_truth": true,
+      "mean": 0.7927481343726672,
+      "median": 0.8157434156427292,
+      "squared_error": 0.18468345899678806,
+      "truth": 0.363
+    },
+    "smc": {
+      "dep_scale": 0.5741744538783031,
+      "elapsed_seconds": 203.58922632300528,
+      "final_acceptance_rate": 0.014348025711662075,
+      "final_epsilon": 0.9259557645626533,
+      "final_ess": 491.5132219678511,
+      "marginal_scale": 1.517587714024332,
+      "populations": 8,
+      "total_simulations": 149340
+    }
+  },
+  "prior": {
+    "phi": {
+      "high": 0.999,
+      "low": 0.5,
+      "type": "uniform"
+    },
+    "pi": {
+      "mean": 0.0,
+      "sd": 1.0,
+      "type": "normal"
+    },
+    "sigma_eta": {
+      "high": 1.5,
+      "low": 0.02,
+      "type": "uniform"
+    }
+  },
+  "schema_version": 1,
+  "seed": 2496746235,
+  "smc_config": {
+    "batch_size": 64,
+    "calibration_simulations": 256,
+    "epsilon_quantile": 0.5,
+    "initial_quantile": 0.5,
+    "max_populations": 8,
+    "minimum_acceptance_rate": 0.003,
+    "n_jobs": 16,
+    "particles": 1000
+  }
+}

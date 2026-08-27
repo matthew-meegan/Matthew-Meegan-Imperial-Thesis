@@ -1,0 +1,81 @@
+#!/bin/bash
+#PBS -N sp500_seeds
+#PBS -J 0-13%14
+#PBS -l select=1:ncpus=16:mem=24gb
+#PBS -l walltime=36:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+cd "$PBS_O_WORKDIR"
+mkdir -p logs
+
+exec > "logs/sp500_seed_${PBS_JOBID}_${PBS_ARRAY_INDEX}.log" 2>&1
+
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate abc-thesis
+
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export PYTHONPATH="$PBS_O_WORKDIR${PYTHONPATH:+:$PYTHONPATH}"
+
+# run_gsv_real.py uses 3 seeds per method.
+# We want seed indices 1 and 2 only:
+indices=(1 2 4 5 7 8 10 11 13 14 16 17 19 20)
+
+actual_index="${indices[$PBS_ARRAY_INDEX]}"
+
+methods=(
+    "L0"
+    "L1-sq"
+    "L1-abs"
+    "L2"
+    "L2-energy"
+    "auto-dcov"
+    "wass-sliced"
+)
+
+method_index=$((actual_index / 3))
+seed_index=$((actual_index % 3))
+method="${methods[$method_index]}"
+
+out="results/gsv_real/${method}/seed_${seed_index}"
+
+echo "=================================================="
+echo "S&P 500 GSV seed-stability fit"
+echo "PBS job:        $PBS_JOBID"
+echo "Array slot:     $PBS_ARRAY_INDEX"
+echo "Real index:     $actual_index"
+echo "Method:         $method"
+echo "Seed index:     $seed_index"
+echo "Output:         $out"
+echo "Started UTC:    $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+echo "=================================================="
+
+# Never overwrite a complete result.
+if [[ -s "$out/smc_result.npz" && \
+      -s "$out/metadata.json" && \
+      -s "$out/run_spec.json" ]]; then
+    echo "COMPLETE RESULT ALREADY EXISTS -- SKIPPING"
+    exit 0
+fi
+
+# Preserve any partial result before rerunning.
+if [[ -d "$out" ]] && \
+   [[ -n "$(find "$out" -mindepth 1 -maxdepth 1 -print -quit 2>/dev/null)" ]]; then
+
+    stamp=$(date -u +%Y%m%dT%H%M%SZ)
+    backup="results/_incomplete_backup/gsv_real/${method}/seed_${seed_index}_${stamp}_${PBS_JOBID}"
+
+    mkdir -p "$(dirname "$backup")"
+    echo "Moving incomplete output to $backup"
+    mv "$out" "$backup"
+fi
+
+python experiments/run_gsv_real.py \
+    --index "$actual_index" \
+    --n-jobs 16
+
+echo "FINISHED UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

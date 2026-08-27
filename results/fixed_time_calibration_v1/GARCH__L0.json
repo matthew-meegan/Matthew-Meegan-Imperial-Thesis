@@ -1,0 +1,13 @@
+{
+  "model": "GARCH",
+  "method": "L0",
+  "T": 2000,
+  "repetitions": 20,
+  "prepare_seconds": 2.0780949853360653e-05,
+  "mean_simulation_seconds": 0.0035496658500051128,
+  "mean_distance_seconds": 0.012102399047580547,
+  "median_distance_seconds": 0.0003275339840911329,
+  "mean_total_seconds_per_proposal": 0.01565206489758566,
+  "median_total_seconds_per_proposal": 0.003900780517142266,
+  "proposals_per_minute_mean": 3833.36003221243
+}

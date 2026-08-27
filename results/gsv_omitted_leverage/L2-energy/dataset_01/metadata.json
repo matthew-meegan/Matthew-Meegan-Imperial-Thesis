@@ -1,0 +1,108 @@
+{
+  "T": 2000,
+  "dataset_index": 1,
+  "design": "negative return--future-volatility dependence fitted by symmetric GSV",
+  "distance_config": {
+    "calibration_simulations": 256,
+    "ecf_grid_max": 3.5,
+    "ecf_n_grid": 15,
+    "ecf_weight_scale": 1.0,
+    "include_log_scale_channel": true,
+    "lags": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "methods": [
+      "L0",
+      "L1-sq",
+      "L1-abs",
+      "L2",
+      "L2-energy",
+      "auto-dcov",
+      "wass-sliced"
+    ],
+    "periodogram_smooth_window": 7,
+    "wasserstein_embedding_dim": 3,
+    "wasserstein_projections": 64
+  },
+  "experiment": "gsv-omitted-leverage-v1",
+  "fitted_model_leverage_rho": 0.0,
+  "generating_leverage_rho": -0.6,
+  "generating_theta": [
+    0.1850340372,
+    0.9,
+    0.363
+  ],
+  "method": "L2-energy",
+  "observed_seed": 3638026215,
+  "parameter_names": [
+    "pi",
+    "phi",
+    "sigma_eta"
+  ],
+  "posterior_summary": {
+    "phi": {
+      "ci_high": 0.9549953555110227,
+      "ci_low": 0.7351054861335486,
+      "ci_width": 0.219889869377474,
+      "mean": 0.8412705705386582,
+      "median": 0.8398782702510627
+    },
+    "pi": {
+      "ci_high": 0.4000344171686116,
+      "ci_low": -0.2109302249204002,
+      "ci_width": 0.6109646420890118,
+      "mean": 0.11107601053770959,
+      "median": 0.15166321254032633
+    },
+    "sigma_eta": {
+      "ci_high": 1.4273748554010262,
+      "ci_low": 0.43401250556923876,
+      "ci_width": 0.9933623498317874,
+      "mean": 0.9433935096066526,
+      "median": 0.9315046557114504
+    },
+    "smc": {
+      "dep_scale": 0.00010771900574030061,
+      "elapsed_seconds": 216.30073160596658,
+      "final_acceptance_rate": 0.03319171534784918,
+      "final_epsilon": 0.1789379402799917,
+      "final_ess": 718.5014946111662,
+      "marginal_scale": 1.9272007134109184,
+      "populations": 8,
+      "total_simulations": 92208
+    }
+  },
+  "prior": {
+    "phi": {
+      "high": 0.999,
+      "low": 0.5,
+      "type": "uniform"
+    },
+    "pi": {
+      "mean": 0.0,
+      "sd": 1.0,
+      "type": "normal"
+    },
+    "sigma_eta": {
+      "high": 1.5,
+      "low": 0.02,
+      "type": "uniform"
+    }
+  },
+  "schema_version": 1,
+  "seed": 3706938989,
+  "smc_config": {
+    "batch_size": 64,
+    "calibration_simulations": 256,
+    "epsilon_quantile": 0.5,
+    "initial_quantile": 0.5,
+    "max_populations": 8,
+    "minimum_acceptance_rate": 0.003,
+    "n_jobs": 16,
+    "particles": 1000
+  }
+}

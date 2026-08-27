@@ -1,0 +1,54 @@
+#!/bin/bash
+#PBS -N l2_vs_int
+#PBS -J 0-49%50
+#PBS -l select=1:ncpus=1:mem=4gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+cd "$PBS_O_WORKDIR"
+
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate abc-thesis
+
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export BLIS_NUM_THREADS=1
+
+OUT="$HOME/abc_gsv_hpc/results/l2_vs_integrated_gjr_v1"
+LOGDIR="$HOME/abc_gsv_hpc/logs/l2_vs_integrated_gjr_v1"
+
+mkdir -p "$OUT" "$LOGDIR"
+
+D=$(printf "%03d" "$PBS_ARRAY_INDEX")
+TARGET="$OUT/dataset_${D}"
+
+LOG="$LOGDIR/gjr_${PBS_JOBID}_${PBS_ARRAY_INDEX}.log"
+exec > "$LOG" 2>&1
+
+echo "========================================="
+echo "Full L2 vs Integrated ECF"
+echo "Model:       GJR"
+echo "Dataset:     $PBS_ARRAY_INDEX"
+echo "Host:        $(hostname)"
+echo "Started UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+echo "========================================="
+
+if [[ -s "$TARGET/focused_l2_integrated_result.npz" && \
+      -s "$TARGET/metadata.json" ]]; then
+    echo "COMPLETE RESULT ALREADY EXISTS -- SKIPPING"
+    exit 0
+fi
+
+python focused_l2_integrated_gjr_v1.py \
+    --dataset "$PBS_ARRAY_INDEX" \
+    --T 2000 \
+    --n-abc 10000 \
+    --accept-frac 0.02 \
+    --seed 20260616 \
+    --output-root "$OUT"
+
+echo "Finished UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

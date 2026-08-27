@@ -1,0 +1,13 @@
+{
+  "model": "GARCH",
+  "method": "wass-sliced",
+  "T": 2000,
+  "repetitions": 20,
+  "prepare_seconds": 0.002759602037258446,
+  "mean_simulation_seconds": 0.0035291942564072087,
+  "mean_distance_seconds": 0.0019125162914860993,
+  "median_distance_seconds": 0.0018667955009732395,
+  "mean_total_seconds_per_proposal": 0.005441710547893308,
+  "median_total_seconds_per_proposal": 0.005392295017372817,
+  "proposals_per_minute_mean": 11025.94477819631
+}

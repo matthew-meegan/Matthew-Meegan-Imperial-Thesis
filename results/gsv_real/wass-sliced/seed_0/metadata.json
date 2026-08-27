@@ -1,0 +1,102 @@
+{
+  "T": 2252,
+  "data_file": "/rds/general/user/mm2425/home/abc_gsv_hpc/data/sp500_returns.npz",
+  "distance_config": {
+    "calibration_simulations": 256,
+    "ecf_grid_max": 3.5,
+    "ecf_n_grid": 15,
+    "ecf_weight_scale": 1.0,
+    "include_log_scale_channel": true,
+    "lags": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "methods": [
+      "L0",
+      "L1-sq",
+      "L1-abs",
+      "L2",
+      "L2-energy",
+      "auto-dcov",
+      "wass-sliced"
+    ],
+    "periodogram_smooth_window": 7,
+    "wasserstein_embedding_dim": 3,
+    "wasserstein_projections": 64
+  },
+  "experiment": "gsv-real-sp500",
+  "method": "wass-sliced",
+  "parameter_names": [
+    "pi",
+    "phi",
+    "sigma_eta"
+  ],
+  "posterior_summary": {
+    "phi": {
+      "ci_high": 0.8581042903061787,
+      "ci_low": 0.5119455267605209,
+      "ci_width": 0.3461587635456579,
+      "mean": 0.6546833317976652,
+      "median": 0.6333396185168518
+    },
+    "pi": {
+      "ci_high": -0.04004938528598275,
+      "ci_low": -0.4523744740223985,
+      "ci_width": 0.41232508873641577,
+      "mean": -0.22542437444795171,
+      "median": -0.2148983423798861
+    },
+    "sigma_eta": {
+      "ci_high": 1.276988185532525,
+      "ci_low": 0.6784876177414059,
+      "ci_width": 0.598500567791119,
+      "mean": 1.0283455560611046,
+      "median": 1.0633726864912687
+    },
+    "smc": {
+      "dep_scale": 0.18059390683410884,
+      "elapsed_seconds": 476.36332405917346,
+      "final_acceptance_rate": 0.023809523809523808,
+      "final_epsilon": 0.3150313193257928,
+      "final_ess": 1203.266247091686,
+      "marginal_scale": 1.5781813470821024,
+      "populations": 10,
+      "total_simulations": 232760
+    }
+  },
+  "prior": {
+    "phi": {
+      "high": 0.999,
+      "low": 0.5,
+      "type": "uniform"
+    },
+    "pi": {
+      "mean": 0.0,
+      "sd": 1.0,
+      "type": "normal"
+    },
+    "sigma_eta": {
+      "high": 1.5,
+      "low": 0.02,
+      "type": "uniform"
+    }
+  },
+  "schema_version": 1,
+  "seed": 1007994420,
+  "seed_index": 0,
+  "smc_config": {
+    "batch_size": 64,
+    "calibration_simulations": 256,
+    "epsilon_quantile": 0.5,
+    "initial_quantile": 0.5,
+    "max_populations": 10,
+    "minimum_acceptance_rate": 0.002,
+    "n_jobs": 16,
+    "particles": 2000
+  },
+  "train_first_date": "2016-07-18",
+  "train_last_date": "2025-07-01"
+}

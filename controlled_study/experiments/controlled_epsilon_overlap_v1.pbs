@@ -1,0 +1,51 @@
+#!/bin/bash
+#PBS -N eps_overlap
+#PBS -J 0-1%2
+#PBS -l select=1:ncpus=25:mem=24gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+cd "$PBS_O_WORKDIR"
+mkdir -p logs
+
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate abc-thesis
+
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export BLIS_NUM_THREADS=1
+export MPLBACKEND=Agg
+
+models=("BILINEAR" "GARCH")
+model="${models[$PBS_ARRAY_INDEX]}"
+
+OUT="$HOME/abc_gsv_hpc/results/controlled_diagnostics_v1"
+
+mkdir -p "$OUT"
+
+LOG="$HOME/abc_gsv_hpc/logs/controlled_diag_${model}_${PBS_JOBID}_${PBS_ARRAY_INDEX}.log"
+
+exec > "$LOG" 2>&1
+
+echo "========================================="
+echo "Controlled epsilon + overlap diagnostic"
+echo "Model:       $model"
+echo "Host:        $(hostname)"
+echo "Job:         $PBS_JOBID"
+echo "Started UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+echo "========================================="
+
+python controlled_epsilon_overlap_v1.py \
+    --model "$model" \
+    --T 2000 \
+    --d-obs 50 \
+    --n-abc 10000 \
+    --seed 20260616 \
+    --n-jobs 25 \
+    --output-root "$OUT"
+
+echo "Finished UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

@@ -1,0 +1,83 @@
+#!/bin/bash
+#PBS -N gsv_sim_final
+#PBS -J 0-349%35
+#PBS -l select=1:ncpus=16:mem=24gb
+#PBS -l walltime=36:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+cd "$PBS_O_WORKDIR"
+mkdir -p logs
+
+exec > "logs/gsv_sim_final_${PBS_JOBID}_${PBS_ARRAY_INDEX}.log" 2>&1
+
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate abc-thesis
+
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export PYTHONPATH="$PBS_O_WORKDIR${PYTHONPATH:+:$PYTHONPATH}"
+
+methods=(
+    "L0"
+    "L1-sq"
+    "L1-abs"
+    "L2"
+    "L2-energy"
+    "auto-dcov"
+    "wass-sliced"
+)
+
+D=50
+idx="$PBS_ARRAY_INDEX"
+
+method_index=$((idx / D))
+dataset_index=$((idx % D))
+
+method="${methods[$method_index]}"
+dataset_tag=$(printf "dataset_%03d" "$dataset_index")
+
+out="results/gsv_sim/${method}/${dataset_tag}"
+
+echo "=================================================="
+echo "GSV repeated recovery"
+echo "PBS job:       $PBS_JOBID"
+echo "Array index:   $idx"
+echo "Method:        $method"
+echo "Dataset:       $dataset_index"
+echo "Output:        $out"
+echo "Started UTC:   $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+echo "=================================================="
+
+# Preserve completed jobs: never overwrite them.
+if [[ -s "$out/smc_result.npz" && \
+      -s "$out/metadata.json" && \
+      -s "$out/run_spec.json" ]]; then
+
+    echo "COMPLETE RESULT ALREADY EXISTS -- SKIPPING"
+    exit 0
+fi
+
+# If an incomplete directory exists, preserve it before rerunning.
+if [[ -d "$out" ]] && \
+   [[ -n "$(find "$out" -mindepth 1 -maxdepth 1 -print -quit 2>/dev/null)" ]]; then
+
+    stamp=$(date -u +%Y%m%dT%H%M%SZ)
+    backup="results/_incomplete_backup/gsv_sim/${method}/${dataset_tag}_${stamp}_${PBS_JOBID}"
+
+    mkdir -p "$(dirname "$backup")"
+
+    echo "Incomplete existing output detected."
+    echo "Moving it to: $backup"
+
+    mv "$out" "$backup"
+fi
+
+python experiments/run_gsv_simulation.py \
+    --index "$idx" \
+    --n-jobs 16
+
+echo "FINISHED UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
